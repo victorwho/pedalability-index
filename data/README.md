@@ -1,19 +1,23 @@
 # Open data supplement
 
-- `eu300_city_index.csv` — EU-300 edition, one row per city: rank, index, 90% rank
+- `eu300_city_index.csv` — EU-300 edition 2.1, one row per city: rank, index, 90% rank
   interval, tier and stability, the three normalised dimension values and
   per-dimension ranks, and the raw dimension inputs (street risk per km,
   high-risk share, journey risk mean/p90, access composite, locked population
   share, low-stress km, street km, population). The last three columns put the index
   on a fixed scale: `index_lo`/`index_hi` are its 90% range over the same 2,000
-  re-runs, and `scale` = `v1` is the frozen EU-300 scale. A city scored later on v1
-  (same method; `ccri_pilot/pedalability_scale.py`) is directly comparable, and no
-  city in this file changes.
+  re-runs, and `scale` = `v2` is the frozen scale of edition 2.1. A city scored later on v2
+  (same method; `ccri_pilot/pedalability_scale.py`, `pedalability_scale_v2.json`) is directly
+  comparable, and no city in this file changes. Scores on v1 (editions up to 2.0.5) are not
+  comparable with v2.
 - `eu300_criterion_panel.csv` — the 18-city criterion panel joining EU-300 index
   values to measured serious-injury rates per cyclist passage (outcome data
   derived from public counter and crash sources).
 - `eu300_criterion_panel_public_counters.csv` — the same panel restricted to counters run
   by public authorities (12 cities), the robustness check in the paper.
+- `eu300_why_moved_v2.1.csv` — for every city, its change from 2.0.5 to 2.1, split into the
+  effect of its own new accessibility value (on the old scale) and the effect of the new scale,
+  with a plain-language reason. The two parts add up to the change.
 - `eu219_city_index.csv`, `eu219_criterion_panel.csv` — the same files for the
   first (EU-219) edition, kept unchanged.
 

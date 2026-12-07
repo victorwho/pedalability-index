@@ -75,7 +75,7 @@ def build(results):
             a = absolute[s]
             if a["index"] != c["index"]:
                 raise SystemExit(f"{s}: absolute score {a['index']} != published {c['index']}")
-            rows[-1] += [a["index_lo"], a["index_hi"], "v1"]
+            rows[-1] += [a["index_lo"], a["index_hi"], f"v{edition.SCALE_VERSION}"]
         lst = tiers[c["tier"]]
         lon, lat = rep_point(s)
         pins.append({"s": s, "n": c["label"], "f": FLAG.get(iso, ""), "iso": iso,

@@ -9,6 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import edition  # noqa: E402
 IDX = os.path.join(edition.RESULTS, "index117.json")
+
+
+def nth(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 OUT = os.path.join(HERE, "streets_not_reputations.html")
 
 FLAG = {"AT":"🇦🇹","BE":"🇧🇪","BG":"🇧🇬","CH":"🇨🇭","CY":"🇨🇾","CZ":"🇨🇿","DE":"🇩🇪","DK":"🇩🇰",
@@ -475,6 +478,10 @@ from those re-runs is the interval printed beside every rank.</p>
 <p>That scale is now fixed. A city scored later, with the same method, gets a number
 that means exactly what the numbers here mean — and no city on this page moves to make
 room for it. The index is an absolute score; the rank is only where it falls among these {N}.</p>
+<p>The scale has been reset once. Edition 2.1 (December 2026) fixed a flaw in how calm-street
+access was measured: a route could jump a busy road by passing through a population square.
+Closing that gap lowered access in most cities, so the scale was re-set (v2) and scores from
+earlier editions (v1) are not comparable with these. <a href="https://defensivepedal.tech/pedalability-index/report/erratum/">What changed and why each city moved</a>.</p>
 </div>
 <div class="prose">
 <h2>Five results that will start arguments</h2>
@@ -493,19 +500,19 @@ official boundary leaves out the harbour and the enclave of Frederiksberg, which
 out of the network we measured. We fixed that for every city in this edition. We still don't score
 culture, mode share or ambition — only the streets.</li>
 <li><b>Nobody celebrates Vantaa and Espoo. The data does.</b><br>
-Helsinki's suburbs rank {by_slug["vantaa"]["rank"]}th and {by_slug["espoo"]["rank"]}th, above most famous cycling cities in Europe.
+Helsinki's suburbs rank {nth(by_slug["vantaa"]["rank"])} and {nth(by_slug["espoo"]["rank"])}, above most famous cycling cities in Europe.
 Fame-based indices never test suburbs. A risk model doesn't know what a suburb is — it just
 measures the paths, and Finland built them everywhere.</li>
 <li><b>Where rankings disagree, the injury data picks a side — ours.</b><br>
-Copenhagenize puts <span class="hotword">Bordeaux 9th</span>; we put it {by_slug["bordeaux"]["rank"]}th — and Bordeaux has
+Copenhagenize puts <span class="hotword">Bordeaux 9th</span>; we put it {nth(by_slug["bordeaux"]["rank"])} — and Bordeaux has
 the <i>worst measured serious-injury rate of any French city in our outcome panel</i> ({ksi("bordeaux"):.1f} per 10M
-passages vs Paris's {ksi("paris"):.1f}). They put <span class="hotword">Zurich 21st</span>; we put it {by_slug["zurich"]["rank"]}th — and
+passages vs Paris's {ksi("paris"):.1f}). They put <span class="hotword">Zurich 22nd</span>; we put it {nth(by_slug["zurich"]["rank"])} — and
 Zurich has {"the worst" if worst_ksi == "zurich" else "the second-worst"} injury rate in the entire panel ({ksi("zurich"):.1f}). Indices that reward policy
 momentum measure ambition. We measure asphalt. In both checkable disagreements, the crash data sides
 with the asphalt.</li>
 <li><b>The bottom of the table is where the work is.</b><br>
 {ro_last20} of the last 20 cities are Romanian — Bucharest ranks {by_slug["bucharest"]["rank"]},
-Timișoara {by_slug["timisoara"]["rank"]}, {ro_worst["label"]} {ro_worst["rank"]}th of {N}. That reads brutal, and it is. It is
+Timișoara {by_slug["timisoara"]["rank"]}, {ro_worst["label"]} {nth(ro_worst["rank"])} of {N}. That reads brutal, and it is. It is
 also <i>measured</i> — segment by segment, on the same scale as Stockholm.
 A gap you can measure is a gap you can close.</li>
 </ol>
@@ -555,7 +562,7 @@ are marketing.</div>
 
 <h2>The full ranking</h2>
 <p class="figcap">* = straddles a tier boundary under re-specification. Index 0–100 on a fixed
-scale (v1), higher = lower assessed risk.{" Index range = where the index lands in 90% of 2,000 re-runs." if absolute else ""}
+scale (v{edition.SCALE_VERSION}), higher = lower assessed risk.{" Index range = where the index lands in 90% of 2,000 re-runs." if absolute else ""}
 Interval = 90% rank range over the same re-runs.</p>
 </div>
 <div class="tblwrap"><table>

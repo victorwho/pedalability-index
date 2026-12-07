@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedalability Index erratum 2.1</title>
+<meta name="description" content="Erratum and version 2.1 of the Pedalability Index: Cycling Risk: low-stress access measured one way, what changed and why cities moved.">
+<link rel="canonical" href="https://defensivepedal.tech/pedalability-index/report/erratum/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap">
+<style>
+:root {
+  --paper:#FAFAF7; --ink:#15151F; --ink2:#3C3C50; --ink3:#6B6B7B;
+  --rule:#E8E6DC; --card:#FFFFFF; --brand:#F2C30F; --brand-2:#FFD83D;
+  --navy:#1A1A2E;
+  --sh1:0 1px 2px rgba(20,20,30,.04), 0 2px 8px rgba(20,20,30,.04);
+  --sh2:0 4px 12px rgba(20,20,30,.06), 0 8px 24px rgba(20,20,30,.06);
+  --tt:240ms cubic-bezier(.2,.7,.2,1);
+  --font:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#1A1A2E; --ink:#F5F5FA; --ink2:#C9C9D6; --ink3:#9A9AA8;
+    --rule:#2F2F4F; --card:#252542; --navy:#1A1A2E;
+    --sh1:0 1px 2px rgba(0,0,0,.25); --sh2:0 6px 18px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#1A1A2E; --ink:#F5F5FA; --ink2:#C9C9D6; --ink3:#9A9AA8;
+  --rule:#2F2F4F; --card:#252542; --navy:#1A1A2E;
+  --sh1:0 1px 2px rgba(0,0,0,.25); --sh2:0 6px 18px rgba(0,0,0,.35);
+}
+* { box-sizing:border-box; }
+body { background:var(--paper); color:var(--ink); margin:0;
+  font-family:var(--font); font-size:16.5px; line-height:1.65; }
+.wrap { max-width:760px; margin:0 auto; padding-block:0 64px; padding-inline:20px; }
+.brandrow { display:flex; align-items:center; gap:12px; margin:40px 0 30px; }
+.brandrow img { height:40px; width:40px; }
+.brandrow .bn { font-weight:800; font-size:15px; }
+.brandrow .bt { font-size:12px; color:var(--ink3); }
+.eyebrow { font-size:12px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink3); margin:0 0 12px; }
+h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 14px;
+  font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
+.meta { font-size:14px; color:var(--ink3); margin:0 0 18px; }
+.doibar { display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  background:var(--card); border:1px solid var(--rule); border-radius:12px;
+  padding:12px 16px; margin:0 0 26px; box-shadow:var(--sh1); }
+.doibar img { height:20px; }
+.doibar a { color:var(--ink); font-weight:700; font-size:14.5px;
+  text-underline-offset:3px; }
+.doibar .lic { font-size:12.5px; color:var(--ink3); margin-left:auto; }
+h2 { font-size:20px; font-weight:800; margin:34px 0 8px; letter-spacing:-.01em; }
+p { margin:0 0 14px; }
+.abstract { color:var(--ink2); font-size:15.5px; }
+.actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px; margin:22px 0 6px; }
+.act { display:block; background:var(--card); border:1px solid var(--rule);
+  border-radius:14px; padding:16px; text-decoration:none; color:var(--ink);
+  box-shadow:var(--sh1); transition:box-shadow var(--tt), transform var(--tt); }
+.act:hover { box-shadow:var(--sh2); transform:translateY(-1px); }
+.act .t { font-weight:800; font-size:15.5px; margin-bottom:3px; }
+.act.primary { background:var(--brand); border-color:var(--brand); color:#1A1A2E; }
+.act.primary .d { color:#3C3C50; }
+.act .d { font-size:13px; color:var(--ink3); line-height:1.45; }
+pre { background:var(--card); border:1px solid var(--rule); border-radius:12px;
+  padding:14px 16px; font-size:12.5px; line-height:1.55; overflow-x:auto;
+  color:var(--ink2); }
+.cite { font-size:14.5px; color:var(--ink2); background:var(--card);
+  border-left:4px solid var(--brand); border-radius:0 10px 10px 0;
+  padding:12px 16px; margin:0 0 14px; }
+.back { display:inline-block; margin-top:30px; font-size:14px; color:var(--ink3); }
+a { color:inherit; }
+.foot { margin-top:44px; padding-top:16px; border-top:1px solid var(--rule);
+  font-size:13px; color:var(--ink3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandrow"><div><div class="bn">Pedalability Index: Cycling Risk</div><div class="bt">Defensive Pedal Research</div></div></div>
+<p class="eyebrow">Erratum · version 2.1.0 · 7 December 2026</p>
+<h1>Edition 2.1: calm-street access measured one way</h1>
+<p class="meta">Replaces version 2.0.5 as the current edition. Version 2.0.5 stays archived on Zenodo for comparison.
+Cite the concept DOI <a href="https://doi.org/10.5281/zenodo.22771452">10.5281/zenodo.22771452</a>.</p>
+
+<h2>What was wrong</h2>
+<p>The accessibility dimension asks how much of daily life residents can reach on low-stress streets. To attach each
+1&nbsp;km population square to the street network, version 2.0.5 linked the square to every street node within 600&nbsp;m
+and searched the network without direction. A route could therefore pass through a square's link: enter at one street
+node and leave from another up to 1.2&nbsp;km away, crossing a busy road it never rides on. This overstated low-stress
+access, most in cities whose calm streets are cut by arterial roads.</p>
+
+<h2>What changed</h2>
+<p>Each square now joins the network in one direction only, from the square to the street, and reach is found by a
+directed search, as in the Bicycle Network Analysis of PeopleForBikes. Same data, thresholds and weights.
+Because accessibility values fell, the scale was re-set on the new values (scale v2). Scores on scale v1 (version 2.0.5
+and earlier) are not comparable with scores on v2.</p>
+<p>This version also applies regional urban speed defaults that version 2.0.5 missed: Brussels-Capital 30&nbsp;km/h,
+Wallonia rural roads 90&nbsp;km/h and Wales 20&nbsp;mph. Of the 300 cities, this changed only Swansea and Cardiff.</p>
+
+<h2>What it means for readers</h2>
+<ul>
+<li>Accessibility falls in most cities (median &minus;52%). Continuous networks such as Amsterdam, Haarlem and Antwerp
+keep over 90% of their value; cities cut by arterials such as Bucharest, Rome, Cork and Belfast keep under a fifth.</li>
+<li>The ranking is very similar: Spearman&rsquo;s &rho; = 0.993 with version 2.0.5. The median city moves 5 places,
+77 cities move 10 or more, and 16 change tier. 219 of the 300 cities are confidently placed in a tier (246 in 2.0.5).
+Stockholm is still first. Copenhagen moves from 10th to 14th, Granada from 124th to 157th, Valletta from 143rd to 90th
+(its single population square never had a shortcut, so its own value did not change) and Swansea from 193rd to 155th.</li>
+<li>In the median city, 73% of residents cannot reach most everyday destinations without high-stress streets
+(64% in 2.0.5).</li>
+<li>The injury check still holds: each 10 index points goes with a serious-injury rate ratio per passage of 0.81
+[95% CI 0.74, 0.89] (0.78 [0.70, 0.87] in 2.0.5); 0.80 [0.72, 0.89] on public-authority counters only (0.76).
+With country fixed effects the association is still absent: 0.97 [0.85, 1.11] (0.95). The correlation with cycling&rsquo;s
+share of commuting is 0.55 (0.54) over 223 matched cities.</li>
+</ul>
+
+<h2>Why did my city move?</h2>
+<p><a href="https://github.com/victorwho/pedalability-index/blob/main/data/eu300_why_moved_v2.1.csv">eu300_why_moved_v2.1.csv</a>
+gives every city&rsquo;s change from 2.0.5, split into the effect of its own new accessibility value and the effect of the new
+scale, with a plain-language reason. Seven of the 16 tier changes happen only because the tier lines moved.</p>
+
+<h2>What is not updated</h2>
+<p>The preprint PDF in this archive is unchanged and reports version 2.0 values. Where it differs, this erratum and the
+data files take precedence. The ranking page, the map and the data supplement in this archive are on version 2.1.</p>
+</div>
+</body>
+</html>
